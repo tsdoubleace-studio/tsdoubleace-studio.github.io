@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MonthPurse: Expense Tracker</title>
+<link rel="canonical" href="https://tsdoubleace-studio.github.io/monthpurse/">
+<link rel="alternate" hreflang="en" href="https://tsdoubleace-studio.github.io/monthpurse/">
+<link rel="alternate" hreflang="hi" href="https://tsdoubleace-studio.github.io/monthpurse/hi.html">
+<meta name="claude:search" content="Product page for MonthPurse, an Android expense tracker for households. It walks through everyday money problems and shows the app screens that solve them: daily spending, voice, shopping lists, salaries, bills, budgets, reports and a private vault. Deep purple and orange, with phone pictures, in English and Hindi.">
+<meta name="description" content="Know where your month’s money went. MonthPurse keeps daily spending, shopping, bills, household salaries and private ledgers in one Android app, on your phone.">
+<meta property="og:title" content="MonthPurse: know where your month’s money went">
+<meta property="og:description" content="Daily spending, shopping lists, bills, household salaries and a hidden vault, in one Android app.">
+<meta property="og:image" content="https://tsdoubleace-studio.github.io/monthpurse/cover.jpg">
+<meta name="theme-color" content="#250a3f">
+<link rel="icon" href="icon.png">
+<style>
+@font-face{font-family:Outfit;src:url(outfit.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{color-scheme:light;--deep:#250a3f;--purple:#3b1069;--pale:#f2eaff;--orange:#ff5a1f;--rust:#b93600;--ink:#21123a;--soft:#56446f}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:#fff;color:var(--ink);font:17px/1.55 Outfit,"Noto Sans Devanagari","Nirmala UI",system-ui,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
+img{display:block;max-width:100%;height:auto}
+h1,h2,h3,p,figure,ul{margin:0;padding:0}
+ul{list-style:none}
+h1{font-size:clamp(40px,5.6vw,68px);line-height:1.02;font-weight:700;text-wrap:balance}
+h2{font-size:clamp(30px,3.7vw,46px);line-height:1.08;font-weight:700;text-wrap:balance}
+h3{font-size:20px;line-height:1.25;font-weight:650}
+a{color:inherit;text-underline-offset:4px}
+:focus-visible{outline:3px solid var(--orange);outline-offset:4px;border-radius:8px}
+.band{padding:clamp(56px,7.5vw,112px) max(20px,calc((100vw - 1180px)/2))}
+.top{position:sticky;top:0;z-index:5;background:var(--deep);color:#fff;display:flex;align-items:center;gap:26px;padding-block:12px}
+.top a{text-decoration:none;padding:10px 0}.top nav a:hover{text-decoration:underline}
+.brand{display:flex;align-items:center;gap:12px;font-size:21px;font-weight:650;margin-right:auto}.brand img{width:38px;border-radius:10px}
+nav{display:flex;gap:26px}
+.home{background:#160526;color:#d9c5f7;display:flex;flex-wrap:wrap;align-items:center;gap:0 18px;padding-block:3px!important;font-size:16px}.home a{color:#fff;font-weight:600;text-decoration:none;padding:9px 0}.home a:hover{text-decoration:underline}
+.lang{display:flex;flex:none;padding:4px;border-radius:14px;background:#4a2a6b}.top .lang a{padding:6px 14px;border-radius:10px;font-size:16px;font-weight:600;white-space:nowrap;color:#c3b5d3}.top .lang a:hover{color:#fff}.top .lang a[aria-current]{background:#fff;color:#250a3f}
+.easy{font-size:.88em;font-weight:500;opacity:.8}
+:lang(hi) h1{font-size:clamp(34px,4.7vw,58px);line-height:1.28}:lang(hi) h2{font-size:clamp(28px,3.3vw,41px);line-height:1.3}:lang(hi) figcaption{line-height:1.45}
+.more{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:24px 48px;padding-block:clamp(44px,5vw,72px)!important}.more p{margin-top:10px}
+.more a{border:2px solid var(--purple);color:var(--purple);border-radius:16px;padding:13px 26px;font-weight:650;text-decoration:none}.more a:hover{background:var(--pale)}
+.get{display:inline-block;background:var(--orange);color:#250a3f;font-weight:700;font-size:19px;padding:15px 28px;border-radius:16px;text-decoration:none}
+a.get:hover{background:#ff7a49}
+.ph{display:block;width:100%;padding:7px;border:0;border-radius:34px;background:#5a2496;box-shadow:0 22px 48px #1a053359;cursor:zoom-in;font:inherit}
+.ph img{width:100%;border-radius:28px}
+figcaption{margin-top:16px;text-align:center;font-size:16px;font-weight:600;line-height:1.3}
+.hero{background:radial-gradient(90% 90% at 78% 40%,#6a25b8 0,#3b1069 48%,#250a3f 100%);color:#fff;display:grid;grid-template-columns:1.02fr 1fr;gap:40px;align-items:center;padding-block:clamp(36px,5vw,72px);overflow:hidden}
+.hero .say>p{font-size:20px;max-width:29em;margin:22px 0 32px;color:#eadcff}
+.go{display:flex;flex-wrap:wrap;align-items:center;gap:14px 26px}.go a:not(.get){padding:12px 0;font-weight:600}
+.hero ul{display:flex;flex-wrap:wrap;gap:8px 28px;margin-top:34px;color:#eadcff}
+.hero li::before,.words li::before{content:"";display:inline-block;width:.42em;height:.78em;border:solid var(--orange);border-width:0 3px 3px 0;transform:rotate(42deg) translateY(-2px);margin-right:.75em}
+.trio{display:flex;justify-content:center;align-items:flex-start}.trio .ph{background:#9a63dd}
+.trio figure{flex:0 0 52%;max-width:300px}
+.trio figure:nth-child(1){z-index:1}.trio figure:nth-child(2){margin:84px 0 0 -40px}
+.mess{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(36px,6vw,90px);align-items:center}
+.mess>div>p{margin-top:18px;max-width:34em}
+.bits{display:grid;grid-template-columns:repeat(6,1fr);gap:14px;margin-top:34px}
+.bits li{grid-column:span 3;padding:14px 18px;border-radius:18px;background:var(--pale);line-height:1.35}
+.bits li:nth-child(odd){transform:rotate(-1.4deg)}.bits li:nth-child(even){transform:rotate(1.1deg);background:#ffe6dc}
+.bits span{display:block;font-size:14px;color:var(--soft)}
+.sum{border-radius:28px;background:var(--deep);color:#fff;padding:28px clamp(20px,3vw,34px)}
+.sum div{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid #ffffff26}
+.sum b{font-weight:650;font-variant-numeric:tabular-nums}
+.sum div:last-of-type{border:0;font-size:30px;font-weight:700;padding-top:18px}.sum div:last-of-type b{color:#ff9a72;font-weight:700}
+.sum p{color:#d9c5f7;font-size:16px}
+.case{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,5vw,72px);align-items:center}
+.pale{background:var(--pale)}
+.pale.case .words{order:2}.pale.case{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}
+.ask{color:var(--rust);font-size:20px;font-weight:600;line-height:1.35;margin-bottom:12px!important}
+.words h2+p{margin-top:18px}
+.words ul{margin-top:22px}.words li{position:relative;padding:7px 0 7px 1.7em}.words li::before{position:absolute;left:.2em;top:.82em}
+.phones{display:flex;justify-content:center;gap:clamp(12px,1.8vw,24px)}
+.phones figure{flex:1 1 0;max-width:290px}.n2 figure:nth-child(2),.n3 figure:nth-child(2){margin-top:44px}
+.n3 .ph{padding:5px;border-radius:26px}.n3 .ph img{border-radius:21px}
+.row{display:flex;gap:26px;overflow-x:auto;scroll-snap-type:x mandatory;margin-top:40px;padding:4px 4px 34px;scrollbar-color:var(--purple) transparent}
+.row>*{flex:0 0 232px;scroll-snap-align:start}.row h3{margin-top:20px}.row p{margin-top:6px;font-size:16px;color:var(--soft)}
+.row .ph{box-shadow:0 12px 24px #1a053340}
+.vault{background:var(--deep) linear-gradient(#250a3f,#12041f);color:#fff}
+.vault .ask{color:#ff9a72}
+.vault .lead{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,72px);align-items:center}
+.vault .lead img{border-radius:28px;width:100%}
+.vault .lead p{margin-top:16px}
+.vault .phones{margin-top:clamp(40px,5vw,72px);gap:clamp(12px,4vw,56px)}
+.vault .ph{background:#7a45b5;box-shadow:0 22px 48px #0006}
+.vault .rules{display:grid;grid-template-columns:repeat(4,1fr);gap:28px;margin-top:clamp(40px,5vw,64px)}
+.rules li{border-top:2px solid #7a45b5;padding-top:16px}.rules p{margin-top:6px;color:#d9c5f7;font-size:16px}
+.safe{display:grid;grid-template-columns:1fr 1.1fr;gap:clamp(32px,5vw,72px);align-items:center}
+.safe ul{margin-top:22px}
+.world{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,5vw,72px);align-items:center}
+.world p{margin-top:18px;max-width:32em}
+details{border-bottom:1px solid #d5c3f2}summary{cursor:pointer;font-size:20px;font-weight:600;padding:18px 36px 18px 0;position:relative;list-style:none}
+summary::-webkit-details-marker{display:none}summary::after{content:"+";position:absolute;right:6px;top:12px;font-size:28px;font-weight:500;color:var(--rust)}details[open] summary::after{content:"–"}
+details p{padding:0 36px 22px 0;max-width:44em}
+.faq{display:grid;grid-template-columns:4fr 8fr;gap:clamp(24px,5vw,72px)}
+.end{background:var(--orange);color:#250a3f;display:grid;grid-template-columns:auto 1fr;gap:clamp(24px,4vw,56px);align-items:center}
+.end img{width:clamp(96px,14vw,168px);border-radius:24%;box-shadow:0 18px 36px #7a1f0066}
+.end p{font-size:20px;margin:14px 0 26px;max-width:34em}.end .get{background:#250a3f;color:#fff}
+footer{background:var(--deep);color:#eadcff;display:flex;flex-wrap:wrap;gap:8px 32px;padding-block:32px!important}footer a{padding:8px 0}footer span{margin-right:auto;padding:8px 0}
+footer p{flex-basis:100%;font-size:15px;color:#c4aae6}
+dialog{border:0;padding:0;background:none;margin:auto;max-width:94vw;max-height:96vh}dialog::backdrop{background:#12041fe6}
+dialog img{height:min(88vh,1100px);width:auto;max-width:94vw;object-fit:contain;border-radius:24px}
+dialog button{position:fixed;top:14px;right:16px;min-width:48px;height:48px;padding:0 18px;border:0;border-radius:24px;background:#fff;color:var(--ink);font:600 16px Outfit,sans-serif;cursor:pointer}
+@media(max-width:900px){
+.hero,.mess,.case,.pale.case,.vault .lead,.safe,.world,.faq{grid-template-columns:minmax(0,1fr)}
+.pale.case .words{order:0}nav{display:none}.top{gap:12px}.top .lang a{padding:7px 12px}
+.trio figure{flex-basis:56%;max-width:260px}
+.vault .rules{grid-template-columns:1fr 1fr}
+.n3{justify-content:flex-start;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:-20px;padding:0 20px 30px}.n3 figure{flex:0 0 min(62vw,260px);scroll-snap-align:center;margin-top:0!important}
+}
+@media(max-width:520px){.bits{gap:10px}.bits li{padding:12px 13px}.vault .rules,.end{grid-template-columns:minmax(0,1fr)}.ph{padding:5px;border-radius:24px}.ph img{border-radius:19px}.n2 figure:nth-child(2){margin-top:24px}figcaption{font-size:15px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="band home"><a href="../apps/">← Apps and Games</a><span>MonthPurse is one of the apps by TsDoubleAce</span></div>
+<header class="band top"><a class="brand" href="#main"><img src="icon.png" alt="" width="38" height="38">MonthPurse</a>
+<nav><a href="#spending">How it helps</a><a href="#tour">Every tab</a><a href="#vault">Hidden vault</a><a href="#questions">Questions</a></nav><div class="lang" role="group" aria-label="Language"><a href="index.html" lang="en" hreflang="en" aria-current="true">English</a><a href="hi.html" lang="hi" hreflang="hi">हिन्दी</a></div></header>
+<main id="main">
+<section class="band hero"><div class="say"><h1>Know where your month’s money went</h1>
+<p>Milk, vegetables, the auto, the cook’s salary, the school fees. Type it or say it in seconds, and MonthPurse keeps the whole month in order. Your records stay on your phone.</p>
+<div class="go"><span class="get ">Coming soon to Google Play</span><a href="#spending">See how it helps</a></div>
+<ul><li>No sign-up</li><li>Works offline</li><li>English and हिन्दी</li></ul></div>
+<div class="trio"><figure class=""><button class="ph" type="button" aria-label="Enlarge: Home screen with six entries for today"><img src="img/home.webp" width="640" height="1387" alt="Home screen with six entries for today"></button></figure><figure class=""><button class="ph" type="button" aria-label="Enlarge: Insights screen with a chart of where the money went"><img src="img/insights.webp" width="640" height="1387" alt="Insights screen with a chart of where the money went"></button></figure></div></section>
+
+<section class="band mess"><div><h2>Nobody overspends on one big thing</h2>
+<p>It slips away in small ones. Some you pay in cash, some from your phone, and some you promise to remember. By evening, one ordinary Sunday is spread over six places.</p>
+<ul class="bits"><li><span>Loose change</span>Milk, ₹68</li><li><span>Payment app</span>Vegetables, ₹240</li><li><span>“I’ll remember it”</span>Bread, ₹45</li><li><span>Another payment app</span>Auto fare, ₹80</li><li><span>Paper bag, no bill</span>Fruits, ₹180</li><li><span>Folded receipt</span>Grocery, ₹860</li></ul></div>
+<div class="sum"><div><span>Milk</span><b>₹68</b></div><div><span>Vegetables</span><b>₹240</b></div><div><span>Bread</span><b>₹45</b></div><div><span>Auto fare</span><b>₹80</b></div><div><span>Fruits</span><b>₹180</b></div><div><span>Grocery</span><b>₹860</b></div><div><span>Today</span><b>₹1,473</b></div>
+<p>In MonthPurse it is one list with one total, and it takes a few seconds an entry.</p></div></section>
+
+<section class="band case " id="spending"><div class="words"><p class="ask">“I’ll write it down later.” Later never comes.</p><h2>Written down before the change is back in your pocket</h2><p>Open the app, type <b>Vegetables 240</b>, tap the tick. That is a whole entry. MonthPurse reads the amount, suggests the category and fills in today’s date and your usual way of paying.</p><ul><li>Cash, card, bank transfer or a UPI app, noted on each entry</li><li>Need more? The Detailed tab adds who you paid and a note</li><li>Made a mistake? Edit it, or void it and bring it back later. The history is kept</li></ul></div>
+<div class="phones n2"><figure class=""><button class="ph" type="button" aria-label="Enlarge: Home screen with Vegetables 240 typed in the entry box"><img src="img/home_typing.webp" width="640" height="1387" alt="Home screen with Vegetables 240 typed in the entry box" loading=lazy></button><figcaption>Type the item and the amount together</figcaption></figure><figure class=""><button class="ph" type="button" aria-label="Enlarge: Detailed tab with payment methods, paid to and note"><img src="img/home_detailed.webp" width="640" height="1387" alt="Detailed tab with payment methods, paid to and note" loading=lazy></button><figcaption>Detailed: paid to, note and method</figcaption></figure></div></section><section class="band case pale" id="voice"><div class="words"><p class="ask">One hand has the shopping bag. The other has the phone.</p><h2>Say it, and check it</h2><p>Tap the microphone and say “potato 2 kilo 30 rupees per kilo, tomato 40, milk 68, bread 45”. MonthPurse splits it into four items, works out the potato as ₹60 and shows you the list. Nothing is added until you tap.</p><ul><li>Works for single entries, the basket and shopping lists</li><li>Speak English or Hindi, and switch with one tap</li><li>Voice typing is off until you turn it on. Your phone’s own speech service does the listening, and the app gets only the words</li></ul></div>
+<div class="phones n2"><figure class=""><button class="ph" type="button" aria-label="Enlarge: Check the items sheet after speaking four items"><img src="img/voice_basket.webp" width="640" height="1387" alt="Check the items sheet after speaking four items" loading=lazy></button><figcaption>Four items from one sentence</figcaption></figure><figure class=""><button class="ph" type="button" aria-label="Enlarge: Auto fare 80 filled in by voice"><img src="img/voice_entry.webp" width="640" height="1387" alt="Auto fare 80 filled in by voice" loading=lazy></button><figcaption>A single entry, ready to save</figcaption></figure></div></section><section class="band case " id="shopping"><div class="words"><p class="ask">“Did we need onions?” and “Is that total right?”</p><h2>The list and the bill, on one screen</h2><p>Write the list at home. In the market, open it in the lower half of the screen and tick things off while you add prices above. The basket does the sums: 750 g at ₹60 a kilo is ₹45, before the seller has said it.</p><ul><li>Kilos, grams, litres, pieces and dozens</li><li>Round off, or enter the final price you agreed on</li><li>Going to another shop? “Next shop” keeps the whole trip together</li><li>Keep a list for each place, such as market, grocery and school</li></ul></div>
+<div class="phones n3"><figure class=""><button class="ph" type="button" aria-label="Enlarge: Shopping basket above and the shopping list below"><img src="img/basket_split.webp" width="640" height="1387" alt="Shopping basket above and the shopping list below" loading=lazy></button><figcaption>Basket above, list below</figcaption></figure><figure class=""><button class="ph" type="button" aria-label="Enlarge: Three shopping lists"><img src="img/lists.webp" width="640" height="1387" alt="Three shopping lists" loading=lazy></button><figcaption>A list for every kind of trip</figcaption></figure><figure class=""><button class="ph" type="button" aria-label="Enlarge: Basket with five items and a total of 331 rupees"><img src="img/basket_full.webp" width="640" height="1387" alt="Basket with five items and a total of 331 rupees" loading=lazy></button><figcaption>Every item, with its sum</figcaption></figure></div></section><section class="band case pale" id="catch-up"><div class="words"><p class="ask">The bank says ₹2,150 went out. You remember ₹1,360.</p><h2>Find the ₹790 you forgot</h2><p>Type the day’s total from your bank app. Catch up takes away what you already wrote down and shows exactly what is missing. Sort it now, or save it as unsorted and come back to it.</p><ul><li>Cash entries are left out, because they are not in the bank total</li><li>Money moved to your own account can be taken off</li><li>You type the total. MonthPurse never connects to your bank and never reads your messages</li></ul></div>
+<div class="phones n2"><figure class=""><button class="ph" type="button" aria-label="Enlarge: Catch up screen with 2150 typed as the day total"><img src="img/catch_up.webp" width="640" height="1387" alt="Catch up screen with 2150 typed as the day total" loading=lazy></button><figcaption>Type the day’s total</figcaption></figure><figure class=""><button class="ph" type="button" aria-label="Enlarge: Catch up result showing 790 rupees missing"><img src="img/catch_up2.webp" width="640" height="1387" alt="Catch up result showing 790 rupees missing" loading=lazy></button><figcaption>See what is missing</figcaption></figure></div></section><section class="band case " id="salary"><div class="words"><p class="ask">“Was the ₹1,000 advance before or after the festival?”</p><h2>Household salaries without the awkward talk</h2><p>The cook, the driver, the house help: each has their own page with pay cycle, leave, advances and every payment. When someone asks, you both look at the same record.</p><ul><li>Each person can have their own cycle, such as 5th to 4th</li><li>Tap a day to mark leave, and set how many are allowed</li><li>Part payments show what is left to pay</li><li>Someone joined mid-month? The pro-rata calculator works it out</li></ul></div>
+<div class="phones n3"><figure class=""><button class="ph" type="button" aria-label="Enlarge: Salary tab with three staff and what is left to pay"><img src="img/home_salary.webp" width="640" height="1387" alt="Salary tab with three staff and what is left to pay" loading=lazy></button><figcaption>Who is still to be paid</figcaption></figure><figure class=""><button class="ph" type="button" aria-label="Enlarge: Attendance calendar and salary calculation"><img src="img/person_more.webp" width="640" height="1387" alt="Attendance calendar and salary calculation" loading=lazy></button><figcaption>Leave, advance and the sum</figcaption></figure><figure class=""><button class="ph" type="button" aria-label="Enlarge: Pay sheet with 6500 rupees filled in"><img src="img/person_pay.webp" width="640" height="1387" alt="Pay sheet with 6500 rupees filled in" loading=lazy></button><figcaption>Pay: already filled in</figcaption></figure></div></section><section class="band case pale" id="bills"><div class="words"><p class="ask">The internet stopped. Then you remembered the bill.</p><h2>Bills that speak up before they are due</h2><p>Add a bill, an EMI, the rent or the school fees once. MonthPurse shows what is due next, and “Mark paid” writes the expense for you.</p><ul><li>Reminders on the day, or 1, 3 or 7 days before</li><li>Your own reminders too: “Meena, keep cash ready”</li><li>EMIs count their instalments</li><li>Reminders never show an amount on your lock screen</li><li>Add a bill to your phone’s calendar if you like</li></ul></div>
+<div class="phones n2"><figure class=""><button class="ph" type="button" aria-label="Enlarge: Bills and EMIs with due dates"><img src="img/bills.webp" width="640" height="1387" alt="Bills and EMIs with due dates" loading=lazy></button><figcaption>What is due, in order</figcaption></figure><figure class=""><button class="ph" type="button" aria-label="Enlarge: Reminders list for a plant, a person, a bill and building maintenance"><img src="img/reminders.webp" width="640" height="1387" alt="Reminders list for a plant, a person, a bill and building maintenance" loading=lazy></button><figcaption>Reminders in your own words</figcaption></figure></div></section><section class="band case " id="budget"><div class="words"><p class="ask">It’s the 27th. Can we still afford the weekend?</p><h2>Know what is left, not only what is gone</h2><p>Start the month with any amount you choose. It does not have to be your income, and the app never asks for it. Add limits for the whole month or for a category, and Home tells you at 80% and again at 100%.</p><ul><li>Extra money in the middle of the month? Add it</li><li>Carry over what is left to the next month, if you want</li><li>Don’t like budgets? Leave them off, and they stay out of sight</li></ul></div>
+<div class="phones n2"><figure class=""><button class="ph" type="button" aria-label="Enlarge: Home with starting amount and budget bars"><img src="img/home_plan.webp" width="640" height="1387" alt="Home with starting amount and budget bars" loading=lazy></button><figcaption>Grocery is over, travel is close</figcaption></figure><figure class=""><button class="ph" type="button" aria-label="Enlarge: Starting amount and budget screen"><img src="img/plan.webp" width="640" height="1387" alt="Starting amount and budget screen" loading=lazy></button><figcaption>₹26,260 left of ₹60,000</figcaption></figure></div></section><section class="band case pale" id="insights"><div class="words"><p class="ask">“Where does it all go?”</p><h2>Now you can answer</h2><p>One tap shows the month, split into where the money went. Tap a category to see what is inside. Switch to Year to compare months, or look up every petrol fill in seconds.</p><ul><li>Six months side by side, and the whole year</li><li>Cash against digital, category by category</li><li>Paid on the 25th? Let your month start on salary day</li><li>Search by item, shop, person or note</li></ul></div>
+<div class="phones n3"><figure class=""><button class="ph" type="button" aria-label="Enlarge: Insights for December with a chart by category"><img src="img/insights.webp" width="640" height="1387" alt="Insights for December with a chart by category" loading=lazy></button><figcaption>The month in one look</figcaption></figure><figure class=""><button class="ph" type="button" aria-label="Enlarge: Year view with twelve bars"><img src="img/year.webp" width="640" height="1387" alt="Year view with twelve bars" loading=lazy></button><figcaption>The year, month by month</figcaption></figure><figure class=""><button class="ph" type="button" aria-label="Enlarge: Search for petrol with two entries"><img src="img/history_search.webp" width="640" height="1387" alt="Search for petrol with two entries" loading=lazy></button><figcaption>Every petrol fill, found</figcaption></figure></div></section>
+
+<section class="band vault" id="vault"><div class="lead"><div><p class="ask">Some records are nobody else’s business.</p><h2>A vault that others won’t know is there</h2>
+<p>A loan from a friend. Money you lent and would rather not mention. Your savings and investments. Hand your phone to anyone, even with MonthPurse open: no button, tab or menu gives the vault away.</p>
+<p>Behind it is a private ledger for each loan, policy or account, with its own balance, history and reports.</p></div>
+<img src="cover.jpg" width="1024" height="500" alt="A purple ledger book with a golden keyhole" loading="lazy"></div>
+<div class="phones n3"><figure class=""><button class="ph" type="button" aria-label="Enlarge: Vault summary with money owed, lent, invested and saved"><img src="img/vault.webp" width="640" height="1387" alt="Vault summary with money owed, lent, invested and saved" loading=lazy></button><figcaption>What you owe, are owed and own</figcaption></figure><figure class=""><button class="ph" type="button" aria-label="Enlarge: A car loan ledger with its balance"><img src="img/vault_ledger.webp" width="640" height="1387" alt="A car loan ledger with its balance" loading=lazy></button><figcaption>A ledger for each loan or account</figcaption></figure><figure class=""><button class="ph" type="button" aria-label="Enlarge: Vault insights beside everyday spending"><img src="img/vault_insights.webp" width="640" height="1387" alt="Vault insights beside everyday spending" loading=lazy></button><figcaption>The full picture, for your eyes only</figcaption></figure></div>
+<ul class="rules"><li><h3>Its own PIN</h3><p>6 to 12 digits, separate from your phone’s. Wrong guesses have to wait.</p></li><li><h3>Its own encrypted file</h3><p>AES-256 encryption. The PIN is never stored, so we can’t read the vault or reset the PIN.</p></li><li><h3>Never in the open</h3><p>Not on Home, in History, in normal Insights, in search or in the normal backup.</p></li><li><h3>No screenshots</h3><p>The vault always blocks them, and it locks when you leave the app.</p></li></ul></section>
+
+<section class="band safe" id="privacy"><div class="words"><p class="ask">Money is private. So is this app.</p><h2>Your records stay with you</h2>
+<ul><li>No account and no server of ours. We can’t see your entries</li><li>Lock the app with your fingerprint or phone PIN</li><li>One tap on the eye hides every amount on Home</li><li>Hidden in recent apps, with screenshots blocked</li><li>Backups open only with your password. Save them where you like, or email one to yourself</li></ul></div>
+<div class="phones n2"><figure class=""><button class="ph" type="button" aria-label="Enlarge: Home with every amount hidden"><img src="img/home_hidden.webp" width="640" height="1387" alt="Home with every amount hidden" loading=lazy></button><figcaption>In a crowded shop: amounts hidden</figcaption></figure><figure class=""><button class="ph" type="button" aria-label="Enlarge: Backup and restore settings"><img src="img/settings_backup.webp" width="640" height="1387" alt="Backup and restore settings" loading=lazy></button><figcaption>Backups you control</figcaption></figure></div></section>
+
+<section class="band pale" id="tour"><h2>Every tab, in one look</h2><ul class="row" tabindex="0" aria-label="Pictures of every tab"><li><figure class=""><button class="ph" type="button" aria-label="Enlarge: Home: Spend screen"><img src="img/home.webp" width="640" height="1387" alt="Home: Spend screen" loading=lazy></button></figure><h3>Home: Spend</h3><p>The quickest entry, with today, this week, this month and what is due below it.</p></li><li><figure class=""><button class="ph" type="button" aria-label="Enlarge: Home: Detailed screen"><img src="img/home_detailed.webp" width="640" height="1387" alt="Home: Detailed screen" loading=lazy></button></figure><h3>Home: Detailed</h3><p>The same entry with payment method, paid to and a note.</p></li><li><figure class=""><button class="ph" type="button" aria-label="Enlarge: Home: Basket screen"><img src="img/home_basket.webp" width="640" height="1387" alt="Home: Basket screen" loading=lazy></button></figure><h3>Home: Basket</h3><p>Add up several items by weight and price as you shop.</p></li><li><figure class=""><button class="ph" type="button" aria-label="Enlarge: Home: Salary screen"><img src="img/home_salary.webp" width="640" height="1387" alt="Home: Salary screen" loading=lazy></button></figure><h3>Home: Salary</h3><p>Everyone you pay, their cycle and what is left.</p></li><li><figure class=""><button class="ph" type="button" aria-label="Enlarge: Bills screen"><img src="img/bills.webp" width="640" height="1387" alt="Bills screen" loading=lazy></button></figure><h3>Bills</h3><p>Bills and EMIs by due date, with “Mark paid”.</p></li><li><figure class=""><button class="ph" type="button" aria-label="Enlarge: Lists screen"><img src="img/lists.webp" width="640" height="1387" alt="Lists screen" loading=lazy></button></figure><h3>Lists</h3><p>Shopping lists that open beside your basket.</p></li><li><figure class=""><button class="ph" type="button" aria-label="Enlarge: The + button screen"><img src="img/quick_entry.webp" width="640" height="1387" alt="The + button screen" loading=lazy></button></figure><h3>The + button</h3><p>Quick entry from anywhere, with today’s total.</p></li><li><figure class=""><button class="ph" type="button" aria-label="Enlarge: Insights screen"><img src="img/insights2.webp" width="640" height="1387" alt="Insights screen" loading=lazy></button></figure><h3>Insights</h3><p>Categories, cash and digital, months and years.</p></li><li><figure class=""><button class="ph" type="button" aria-label="Enlarge: Settings screen"><img src="img/settings.webp" width="640" height="1387" alt="Settings screen" loading=lazy></button></figure><h3>Settings</h3><p>Language, looks, extras, security and backup.</p></li></ul></section>
+
+<section class="band"><h2>Make it look like yours</h2><p style="margin-top:16px;max-width:40em">Eight colour themes, light or dark, and six layouts, from a plain ledger to extra-large text for one-handed use. Try one and Home changes at once.</p>
+<div class="row" tabindex="0" aria-label="Pictures of the colour themes"><figure class=""><button class="ph" type="button" aria-label="Enlarge: Purple Pop, dark theme"><img src="img/theme_purplePop.webp" width="640" height="1387" alt="Purple Pop, dark theme" loading=lazy></button><figcaption>Purple Pop, dark</figcaption></figure><figure class=""><button class="ph" type="button" aria-label="Enlarge: Clean Bank theme"><img src="img/theme_cleanBank.webp" width="640" height="1387" alt="Clean Bank theme" loading=lazy></button><figcaption>Clean Bank</figcaption></figure><figure class=""><button class="ph" type="button" aria-label="Enlarge: Noir theme"><img src="img/theme_noir.webp" width="640" height="1387" alt="Noir theme" loading=lazy></button><figcaption>Noir</figcaption></figure><figure class=""><button class="ph" type="button" aria-label="Enlarge: Calm Paper theme"><img src="img/theme_calmPaper.webp" width="640" height="1387" alt="Calm Paper theme" loading=lazy></button><figcaption>Calm Paper</figcaption></figure><figure class=""><button class="ph" type="button" aria-label="Enlarge: Vibrant Pay theme"><img src="img/theme_vibrantPay.webp" width="640" height="1387" alt="Vibrant Pay theme" loading=lazy></button><figcaption>Vibrant Pay</figcaption></figure><figure class=""><button class="ph" type="button" aria-label="Enlarge: Market Mono theme"><img src="img/theme_marketMono.webp" width="640" height="1387" alt="Market Mono theme" loading=lazy></button><figcaption>Market Mono</figcaption></figure><figure class=""><button class="ph" type="button" aria-label="Enlarge: Midnight Fintech theme"><img src="img/theme_midnight.webp" width="640" height="1387" alt="Midnight Fintech theme" loading=lazy></button><figcaption>Midnight Fintech</figcaption></figure><figure class=""><button class="ph" type="button" aria-label="Enlarge: Material You theme"><img src="img/theme_materialYou.webp" width="640" height="1387" alt="Material You theme" loading=lazy></button><figcaption>Material You</figcaption></figure></div></section>
+
+<section class="band pale world"><div><h2>At home in your language and money</h2><p>Use MonthPurse in English or Hindi. Choose from 96 currencies, from rupees and dirhams to dollars and pounds. Outside India, the examples and the ways to pay fit too.</p></div>
+<div class="phones n2"><figure class=""><button class="ph" type="button" aria-label="Enlarge: Home screen in Hindi"><img src="img/hi/home.webp" width="640" height="1387" alt="Home screen in Hindi" loading=lazy></button><figcaption>हिन्दी</figcaption></figure><figure class=""><button class="ph" type="button" aria-label="Enlarge: Home screen in US dollars"><img src="img/home_usd.webp" width="640" height="1387" alt="Home screen in US dollars" loading=lazy></button><figcaption>US dollars</figcaption></figure></div></section>
+
+<section class="band faq" id="questions"><h2>Good questions</h2><div><details><summary>Is MonthPurse free?</summary><p>Yes, with every feature. The free version shows a banner ad on the Insights and History screens. One payment removes the ads for good. It is not a subscription.</p></details><details><summary>Do I need the internet?</summary><p>No. Writing entries, lists, salaries, reports and the vault all work without it. The internet is used for ads in the free version, for buying “Remove ads”, and by your phone’s speech service if you use voice.</p></details><details><summary>Does it connect to my bank or read my messages?</summary><p>No. You write the entries yourself. MonthPurse has no access to your bank, your SMS or your contacts, and it never moves money.</p></details><details><summary>What happens if I lose my phone?</summary><p>Your records come back from a backup, so make one regularly and keep it off the phone, in your email or cloud storage. The app can remind you every month. A backup opens only with your password, and nobody can recover a forgotten one.</p></details><details><summary>Can other people see my amounts?</summary><p>You can lock the app with your fingerprint or phone PIN, hide it in recent apps, and hide every amount on Home with the eye button.</p></details><details><summary>How do I open the hidden vault?</summary><p>We leave that out of this page on purpose, so that nobody reading it over your shoulder learns it. Write to <a href="mailto:tsdoubleace.studio@gmail.com">tsdoubleace.studio@gmail.com</a> and we will explain.</p></details><details><summary>Which languages and currencies are there?</summary><p>English and Hindi, and 96 currencies. The app suggests one for your country, and you can change it in Settings.</p></details><details><summary>Is there an iPhone version?</summary><p>Not today. MonthPurse is for Android phones.</p></details></div></section>
+
+<section class="band end"><img src="icon.png" alt="" width="192" height="192" loading="lazy"><div><h2>Start with today’s milk</h2><p>One entry is enough to begin. By the end of the month, you will know where the money went. Every feature is free, with ads that one payment removes.</p><span class="get ">Coming soon to Google Play</span></div></section>
+<section class="band more"><div><h2>More from TsDoubleAce</h2><p>MonthPurse is one of the apps and games we make for everyday life.</p></div><a href="../apps/">See Apps and Games</a></section>
+</main>
+<footer class="band"><span>MonthPurse by TsDoubleAce</span><a href="../apps/">Apps and Games</a><a href="privacy.html">Privacy policy</a><a href="mailto:tsdoubleace.studio@gmail.com">tsdoubleace.studio@gmail.com</a>
+<p>The pictures show the app’s own screens. All names and amounts in them are made up. GPay, PhonePe, Paytm, Amazon Pay and iMobile are names of their owners, who have no part in this app.</p></footer>
+<dialog id="big"><button type="button">Close</button><img alt=""></dialog>
+<script>
+{
+// The language button is a plain link. Where it can, the page swaps the words in place and keeps your spot.
+async function swap(url,push){
+const at=[...document.querySelectorAll('main>section')].filter(s=>s.getBoundingClientRect().top<90).pop(),r=at&&at.getBoundingClientRect();
+const n=[...document.querySelectorAll('main>section')].indexOf(at),part=at?(90-r.top)/r.height:0;
+const a=await fetch(url);if(!a.ok)throw 0;
+const p=new DOMParser().parseFromString(await a.text(),'text/html');
+document.body.innerHTML=p.body.innerHTML;document.documentElement.lang=p.documentElement.lang;document.title=p.title;
+if(push)try{history.pushState(null,'',url)}catch{}
+const s=document.querySelectorAll('main>section')[n];
+if(s)scrollTo({top:s.offsetTop+s.offsetHeight*part-90,behavior:'instant'});
+}
+addEventListener('popstate',()=>{if(!location.hash)location.reload()});
+document.addEventListener('click',e=>{const l=e.target.closest('.lang a'),d=document.getElementById('big'),im=d.querySelector('img');
+if(l&&!e.ctrlKey&&!e.metaKey&&!e.shiftKey){e.preventDefault();if(l.hasAttribute('aria-current'))return;const u=l.getAttribute('href');swap(u,true).catch(()=>location.href=u);return}
+const b=e.target.closest('.ph');if(b){const s=b.querySelector('img');im.src=s.src;im.alt=s.alt;d.showModal()}else if(d.open)d.close()});
+}
+</script>
+</body>
+</html>
